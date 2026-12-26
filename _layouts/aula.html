@@ -1,0 +1,4 @@
+---
+layout: default
+---
+<a href="{{ '/' | relative_url }}">← Biblioteca</a><p class="eyebrow">{{ page.area | escape }} · {{ page.prioridade | escape }}</p><h1>{{ page.title | escape }}</h1><p>{{ page.descricao | escape }}</p><button id="done">Marcar como estudada</button><article>{{ content }}</article><script>const key='medstudy:{{ page.url | slugify }}';const b=document.getElementById('done');function draw(){b.textContent=localStorage.getItem(key)==='1'?'✓ Estudada — desmarcar':'Marcar como estudada'}b.onclick=()=>{localStorage.setItem(key,localStorage.getItem(key)==='1'?'0':'1');draw()};draw();</script>
