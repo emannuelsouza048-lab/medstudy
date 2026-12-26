@@ -1,0 +1,12 @@
+title: MedStudy
+lang: pt-BR
+collections:
+  aulas:
+    output: true
+    permalink: /aulas/:name/
+defaults:
+  - scope:
+      path: ''
+      type: aulas
+    values:
+      layout: aula
