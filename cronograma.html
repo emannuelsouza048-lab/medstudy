@@ -1,0 +1,22 @@
+---
+layout: default
+title: Cronograma
+permalink: /cronograma/
+---
+<p class="eyebrow">Currículo em espiral · 2027–2028</p>
+<h1>Cronograma de estudos</h1>
+<p>{{ site.data.cronograma.prova | escape }}. Calendário ajustável; três blocos principais e um flexível. Revisões diárias no Residio.</p>
+<div class="stats"><div><small>Semanas planejadas</small><strong>{{ site.data.cronograma.semanas.size }}</strong></div><div><small>Até</small><strong class="small-stat">25/06/2028</strong></div></div>
+<div class="filters"><input id="search-week" placeholder="Buscar assunto, área ou data" aria-label="Buscar semana"><select id="phase" aria-label="Filtrar fase"><option value="">Todas as fases</option>{% assign phases = site.data.cronograma.semanas | map: 'fase' | uniq %}{% for f in phases %}<option>{{ f | escape }}</option>{% endfor %}</select><button id="today">Ir para a semana atual</button></div>
+<p id="week-note" role="status"></p>
+<section class="weeks">{% for w in site.data.cronograma.semanas %}
+<details class="week" data-start="{{ w.inicio }}" data-end="{{ w.fim }}" data-phase="{{ w.fase | escape }}"><summary><strong>{{ w.inicio | date: "%d/%m/%Y" }} – {{ w.fim | date: "%d/%m/%Y" }}</strong><span>{{ w.fase | escape }} · {{ w.tipo | escape }}</span></summary>
+<div class="week-content">{% if w.tipo == "avanço" %}
+{% for t in w.temas %}{% assign found = site.aulas | where: 'tema_id', t.id %}<div class="task"><small>{{ t.dia }} · {{ t.data | date: "%d/%m" }} · {{ t.area | escape }}{% if t.flex %} · Flexível{% endif %}</small><strong>{{ t.titulo | escape }}</strong><span class="task-status">{% if found.size > 0 %}{% for l in found %}<a href="{{ l.url | relative_url }}">{{ l.title | escape }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}{% else %}Aula a produzir{% endif %}</span></div>{% endfor %}
+<div class="task"><small>Sexta</small><strong>Recuperação, erros e revisão dirigida</strong></div><div class="task"><small>Sábado</small><strong>Questões mistas e correção</strong></div>
+{% else %}<div class="task"><strong>Consolidação e revisão acumulada</strong><span>Revisões do Residio, questões novas misturadas, correção de lacunas e descanso. Na semana de avaliação, reservar prova inédita e fracionar a correção se necessário.</span></div>{% endif %}
+<p><small>Domingo: descanso. Aula publicada não equivale a estudo concluído.</small></p></div></details>{% endfor %}</section>
+<p id="no-weeks" hidden>Nenhuma semana encontrada.</p>
+<script>
+(()=>{const weeks=[...document.querySelectorAll('.week')],q=document.querySelector('#search-week'),f=document.querySelector('#phase'),note=document.querySelector('#week-note');const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();const now=new Date(),date=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');let current=weeks.find(w=>w.dataset.start<=date&&w.dataset.end>=date)||weeks.find(w=>w.dataset.start>=date)||weeks[weeks.length-1];function render(){let n=0;weeks.forEach(w=>{w.hidden=!(norm(w.textContent+' '+w.dataset.start).includes(norm(q.value))&&(!f.value||f.value===w.dataset.phase));n+=Number(!w.hidden);if(q.value&&!w.hidden)w.open=true});document.querySelector('#no-weeks').hidden=n>0}function jump(scroll){q.value='';f.value='';render();if(current){current.open=true;current.classList.add('current-week');note.textContent=date<weeks[0].dataset.start?'O calendário começa em 04/01/2027.':date>weeks[weeks.length-1].dataset.end?'Primeiro ciclo encerrado: conferir próxima fase.':'Semana atual destacada.';if(scroll)current.scrollIntoView({behavior:'smooth',block:'start'})}}q.oninput=f.onchange=render;document.querySelector('#today').onclick=()=>jump(true);jump(false)})();
+</script>
