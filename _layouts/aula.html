@@ -1,4 +1,8 @@
 ---
 layout: default
 ---
-<a href="{{ '/' | relative_url }}">← Biblioteca</a><p class="eyebrow">{{ page.area | escape }} · {{ page.prioridade | escape }}</p><h1>{{ page.title | escape }}</h1><p>{{ page.descricao | escape }}</p><button id="done">Marcar como estudada</button><article>{{ content }}</article><script>const key='medstudy:{{ page.url | slugify }}';const b=document.getElementById('done');function draw(){b.textContent=localStorage.getItem(key)==='1'?'✓ Estudada — desmarcar':'Marcar como estudada'}b.onclick=()=>{localStorage.setItem(key,localStorage.getItem(key)==='1'?'0':'1');draw()};draw();</script>
+<a href="{{ '/' | relative_url }}">← Biblioteca</a><p class="eyebrow">{{ page.area | escape }} · {{ page.prioridade | escape }}</p><h1>{{ page.title | escape }}</h1><p>{{ page.descricao | escape }}</p><button id="done">Marcar como estudada</button><article>{{ content }}
+{% assign keys = "resumo,pistas,condutas,diferenciais,pegadinhas,filtros_residio,referencias" | split: "," %}{% assign names = "Resumo de 3–5 minutos,Pistas clínicas,Condutas,Diferenciais,Pegadinhas,Missão no Residio,Referências" | split: "," %}
+{% for key in keys %}{% if page[key] and page[key].size > 0 %}<section class="lesson-block" id="{{ key }}"><h2>{{ names[forloop.index0] }}</h2>{% for item in page[key] %}<div class="review-line">{{ item | markdownify }}</div>{% endfor %}</section>{% endif %}{% endfor %}
+{% if page.revisado_em %}<p><small>Última revisão: {{ page.revisado_em | escape }}</small></p>{% endif %}
+</article><script>const key='medstudy:{{ page.url | slugify }}';const b=document.getElementById('done');function draw(){b.textContent=localStorage.getItem(key)==='1'?'✓ Estudada — desmarcar':'Marcar como estudada'}b.onclick=()=>{localStorage.setItem(key,localStorage.getItem(key)==='1'?'0':'1');draw()};draw();</script>
