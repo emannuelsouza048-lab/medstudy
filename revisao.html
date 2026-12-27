@@ -1,0 +1,15 @@
+---
+layout: default
+title: Revisão rápida
+permalink: /revisao/
+---
+<p class="eyebrow">Biblioteca de revisão</p><h1>Motor de Prova</h1>
+<p>Os conteúdos abaixo vêm das próprias aulas. Pesquise por tema, pista, conduta ou pegadinha.</p>
+<div class="filters"><input id="rq" placeholder="Buscar na revisão" aria-label="Buscar revisão"><select id="rk" aria-label="Tipo de material"><option value="">Todos os materiais</option><option value="resumo">Resumos expressos</option><option value="pistas">Pistas clínicas</option><option value="condutas">Condutas</option><option value="diferenciais">Diferenciais</option><option value="pegadinhas">Pegadinhas</option></select></div>
+{% assign keys = "resumo,pistas,condutas,diferenciais,pegadinhas" | split: "," %}
+{% assign names = "Resumo expresso,Pistas clínicas,Condutas,Diferenciais,Pegadinhas" | split: "," %}
+{% for aula in site.aulas %}{% for key in keys %}{% if aula[key] and aula[key].size > 0 %}
+<section class="review-item lesson" data-kind="{{ key }}"><small>{{ aula.area | escape }} · {{ names[forloop.index0] }}</small><h2><a href="{{ aula.url | relative_url }}">{{ aula.title | escape }}</a></h2>{% for item in aula[key] %}<div class="review-line">{{ item | markdownify }}</div>{% endfor %}</section>
+{% endif %}{% endfor %}{% endfor %}
+<p id="r-empty">Os índices serão preenchidos à medida que as aulas clínicas forem publicadas.</p>
+<script>(()=>{const q=document.querySelector('#rq'),k=document.querySelector('#rk'),items=[...document.querySelectorAll('.review-item')],empty=document.querySelector('#r-empty'),norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();function render(){let count=0;items.forEach(el=>{el.hidden=!(norm(el.textContent).includes(norm(q.value))&&(!k.value||k.value===el.dataset.kind));count+=Number(!el.hidden)});empty.hidden=count>0;empty.textContent=items.length?'Nenhum material corresponde à busca.':'Os índices serão preenchidos à medida que as aulas clínicas forem publicadas.'}q.oninput=k.onchange=render;render()})();</script>
